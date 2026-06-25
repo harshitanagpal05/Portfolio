@@ -7,54 +7,71 @@ const Education = () => {
   return (
     <section
       id="education"
-      className="min-h-[80vh] flex items-center section-snap relative overflow-hidden"
+      className="min-h-[80vh] flex items-center justify-center section-snap relative overflow-hidden py-20"
       style={{
         background: "linear-gradient(135deg, #0b3039 0%, #0e5563 50%, #147181 100%)",
       }}
     >
-      <div className="w-full max-w-[1200px] mx-auto px-6 py-20">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-          {/* Text content */}
-          <motion.div
-            className="space-y-6"
-            initial={{ opacity: 0, x: -40 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.8 }}
+      <div className="w-full max-w-[1000px] mx-auto px-6 flex justify-center">
+        <motion.div
+          className="flex flex-col items-center text-center w-full"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.8 }}
+        >
+          {/* EDUCATION label */}
+          <div className="flex items-center justify-center gap-3 mb-8">
+            <svg className="w-5 h-5 text-teal-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M7 17L17 7M17 7H7M17 7V17" />
+            </svg>
+            <span className="text-teal-300/80 text-sm tracking-[0.2em] uppercase font-body">
+              Education
+            </span>
+          </div>
+
+          {/* GLA University heading */}
+          <h2
+            className="font-heading font-bold text-white tracking-tight mb-8"
+            style={{
+              fontSize: "clamp(3rem, 8vw, 5.5rem)",
+              lineHeight: 1.1,
+            }}
           >
-            <div className="flex items-center gap-3 mb-2">
-              <svg className="w-5 h-5 text-teal-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M7 17L17 7M17 7H7M17 7V17" />
-              </svg>
-              <span className="text-teal-300/80 text-sm tracking-[0.2em] uppercase font-body">
-                Education
-              </span>
+            {education.university}
+          </h2>
+
+          <div className="section-divider mx-auto mb-10" />
+
+          {/* Degree and Year */}
+          <div className="mb-10">
+            <p className="text-white/90 text-2xl md:text-3xl font-medium mb-4">{education.degree}</p>
+            <p className="text-white/50 text-base tracking-wide">{education.period}</p>
+          </div>
+
+          {/* CGPA / SGPA badges */}
+          <div className="flex flex-wrap justify-center gap-4 mb-12">
+            <div className="glass-card px-4 py-2 flex items-center gap-2">
+              <span className="text-white/50 text-xs tracking-wider uppercase">CGPA</span>
+              <span className="text-teal-300 font-heading font-bold text-base">7.98</span>
+              <span className="text-white/40 text-xs">/ 10</span>
             </div>
-
-            <h2
-              className="font-heading font-bold text-white tracking-tight"
-              style={{
-                fontSize: "clamp(2rem, 5vw, 3.5rem)",
-                lineHeight: 1.1,
-              }}
-            >
-              {education.university}
-            </h2>
-
-            <div className="section-divider" />
-
-            <div className="space-y-3">
-              <p className="text-white/70 text-lg">{education.degree}</p>
-              <p className="text-white/40 text-sm tracking-wide">{education.period}</p>
+            <div className="glass-card px-4 py-2 flex items-center gap-2">
+              <span className="text-white/50 text-xs tracking-wider uppercase">SGPA</span>
+              <span className="text-teal-300 font-heading font-bold text-base">8.02</span>
+              <span className="text-white/40 text-xs">/ 10</span>
+              <span className="text-emerald-400 text-sm">↑</span>
             </div>
+          </div>
 
-            {/* Skills developed */}
-            <div className="flex flex-wrap gap-2 pt-4">
+          {/* Skills developed */}
+          <div className="mb-14 w-full">
+            <div className="flex flex-wrap justify-center gap-3">
               {["DSA", "OS", "DBMS", "CN", "ML", "Web Development", "System Design"].map(
                 (skill, i) => (
                   <motion.span
                     key={skill}
-                    className="glass-card px-3 py-1.5 text-xs text-white/50 hover:text-white/80 transition-colors"
+                    className="glass-card px-4 py-2 text-sm text-white/70 hover:text-white transition-colors"
                     initial={{ opacity: 0, scale: 0.9 }}
                     whileInView={{ opacity: 1, scale: 1 }}
                     viewport={{ once: true }}
@@ -65,63 +82,38 @@ const Education = () => {
                 )
               )}
             </div>
-          </motion.div>
+          </div>
 
-          {/* Campus image placeholder */}
-          <motion.div
-            className="relative"
-            initial={{ opacity: 0, x: 40 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-          >
-            <div
-              className="w-full aspect-[4/3] rounded-2xl overflow-hidden relative"
-              style={{
-                background: "linear-gradient(145deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 100%)",
-                border: "1px solid rgba(255,255,255,0.06)",
-              }}
-            >
-              {/* 3D-style campus illustration placeholder */}
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div className="text-center space-y-4">
-                  {/* Simple building illustration */}
-                  <div className="flex items-end justify-center gap-2">
-                    <div className="w-12 h-24 bg-teal-700/30 rounded-t-md" />
-                    <div className="w-16 h-32 bg-teal-600/30 rounded-t-md relative">
-                      <div className="absolute top-2 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-teal-400/30" />
-                      {/* Windows */}
-                      <div className="absolute top-8 left-2 right-2 grid grid-cols-2 gap-1">
-                        {[...Array(8)].map((_, i) => (
-                          <div key={i} className="w-full h-2 bg-teal-400/15 rounded-sm" />
-                        ))}
-                      </div>
-                    </div>
-                    <div className="w-20 h-28 bg-teal-700/25 rounded-t-md relative">
-                      <div className="absolute top-6 left-2 right-2 grid grid-cols-3 gap-1">
-                        {[...Array(9)].map((_, i) => (
-                          <div key={i} className="w-full h-2 bg-teal-400/10 rounded-sm" />
-                        ))}
-                      </div>
-                    </div>
-                    <div className="w-10 h-20 bg-teal-700/20 rounded-t-md" />
-                  </div>
-                  <p className="text-white/20 text-xs tracking-wide">CAMPUS</p>
-                </div>
-              </div>
+          {/* Certifications */}
+          <div className="w-full">
+            <p className="text-white/50 text-xs tracking-[0.2em] uppercase font-body mb-6">Certifications</p>
+            <div className="flex flex-wrap justify-center gap-3">
+              {[
+                { name: "Machine Learning: Clustering & Retrieval", link: "https://coursera.org/verify/UW6YSDDJ6FKE" },
+                { name: "Data Structures", link: "https://coursera.org/verify/A95VPEA2TFVD" },
+                { name: "Object-Oriented Data Structures in C++", link: "https://coursera.org/verify/9YXO1BTS15V6" }
+              ].map(
+                (cert, i) => (
+                  <motion.a
+                    key={cert.name}
+                    href={cert.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-4 py-2 text-sm rounded-full text-amber-300/90 hover:text-amber-200 border border-amber-400/30 hover:border-amber-400/50 transition-colors flex items-center gap-2"
+                    style={{ background: "rgba(251, 191, 36, 0.08)" }}
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: 0.6 + i * 0.05 }}
+                  >
+                    {cert.name}
+                    <span className="text-xs opacity-70">↗</span>
+                  </motion.a>
+                )
+              )}
             </div>
-
-            {/* Floating badge */}
-            <motion.div
-              className="absolute -bottom-4 -left-4 glass-card px-4 py-3"
-              animate={{ y: [0, -6, 0] }}
-              transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-            >
-              <p className="text-teal-300 font-heading font-bold text-xl">{education.period.split("–")[1]?.trim()}</p>
-              <p className="text-white/40 text-[10px] tracking-wider">EXPECTED</p>
-            </motion.div>
-          </motion.div>
-        </div>
+          </div>
+        </motion.div>
       </div>
     </section>
   );

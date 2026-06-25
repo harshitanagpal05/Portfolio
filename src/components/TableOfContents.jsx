@@ -59,7 +59,10 @@ const TableOfContents = () => {
               whileHover={{ y: -8 }}
             >
               {/* Number */}
-              <span className="toc-number transition-all duration-300 group-hover:scale-110">
+              <span
+                className="toc-number transition-all duration-300 group-hover:scale-110"
+                style={{ WebkitTextFillColor: "white", backgroundImage: "none" }}
+              >
                 {section.number}
               </span>
 
@@ -67,12 +70,12 @@ const TableOfContents = () => {
               <div className="w-8 h-[2px] bg-white/10 group-hover:bg-teal-400/50 group-hover:w-12 transition-all duration-300" />
 
               {/* Title */}
-              <span className="text-white/50 text-xs tracking-[0.15em] uppercase font-body group-hover:text-white/80 transition-colors duration-300">
+              <span className="text-white text-xs tracking-[0.15em] uppercase font-body group-hover:text-white/80 transition-colors duration-300">
                 {section.title}
               </span>
 
               {/* Subtitle */}
-              <span className="text-white/25 text-[10px] tracking-wider font-body group-hover:text-white/40 transition-colors duration-300">
+              <span className="text-white font-semibold text-base tracking-wider font-body group-hover:text-white/40 transition-colors duration-300">
                 {section.subtitle}
               </span>
             </motion.button>

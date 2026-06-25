@@ -43,6 +43,7 @@ const Introduction = () => {
               fontSize: "clamp(2.5rem, 6vw, 4.5rem)",
               fontStyle: "italic",
               textShadow: "0 2px 20px rgba(0,0,0,0.2)",
+              fontFamily: "'Playfair Display', serif",
             }}
           >
             INTRODUCTION
@@ -109,8 +110,8 @@ const Introduction = () => {
             <div className="flex gap-8 pt-4">
               {[
                 { value: "2026", label: "Batch" },
-                { value: "3+", label: "Projects Built" },
-                { value: "10+", label: "Open Source PRs" },
+                { value: "7+", label: "Projects Built" },
+                { value: "30+", label: "PRs Merged" },
               ].map((stat, i) => (
                 <motion.div
                   key={stat.label}

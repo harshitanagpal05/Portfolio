@@ -8,7 +8,7 @@ export const personalInfo = {
   education: {
     university: "GLA University",
     degree: "B.Tech Computer Science & Engineering",
-    period: "2022 – 2026",
+    period: "2028 (Expected)",
   },
   socials: {
     github: "https://github.com/harshitanagpal05",
@@ -67,7 +67,7 @@ export const portfolioItems = {
     {
       id: 1,
       title: "HELPDESK.AI",
-      description: "Schema refactor, merge conflict resolution, offline model graceful degradation. PRs merged.",
+      description: "Schema refactor, merge conflict resolution, offline model graceful degradation.",
       tech: ["Node.js", "MongoDB", "Python", "REST API"],
       link: "https://github.com/ritesh-1918/HELPDESK.AI",
       colors: ["#d97706", "#fcd34d"],
@@ -76,7 +76,7 @@ export const portfolioItems = {
     {
       id: 2,
       title: "PixelTruth",
-      description: "Fixed model loading bug, resolved ModuleNotFoundError, centralized preprocessing pipeline. PRs merged.",
+      description: "Fixed model loading bug, resolved ModuleNotFoundError, centralized preprocessing pipeline.",
       tech: ["PyTorch", "FastAPI", "Python"],
       link: "https://github.com/harshitanagpal05/PixelTruth",
       colors: ["#db2777", "#f9a8d4"],

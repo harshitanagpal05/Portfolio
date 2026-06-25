@@ -82,21 +82,49 @@ const Hero = () => {
             animate={{ y: 0, opacity: 1, scale: 1 }}
             transition={{ duration: 1, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
           >
-            <div
-              className="relative flex items-end justify-center"
-              style={{
-                width: "clamp(120px, 18vw, 220px)",
-                height: "clamp(180px, 28vw, 340px)",
-              }}
-            >
-              <img
-                src={avatar}
-                alt="Harshita Nagpal"
-                className="w-full h-full object-contain drop-shadow-2xl rounded-full"
-                style={{
-                  filter: "drop-shadow(0 10px 40px rgba(0,0,0,0.3))",
-                }}
-              />
+            <div className="relative flex flex-col items-center">
+              {/* Speech bubble */}
+              <motion.div
+                className="absolute -top-12 left-1/2 -translate-x-1/2 z-30"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: [0, 1, 1, 0] }}
+                transition={{ duration: 2, delay: 0.3, times: [0, 0.2, 0.7, 1] }}
+              >
+                <div className="relative bg-white text-[#1a1a1a] rounded-xl px-4 py-2 text-sm font-semibold whitespace-nowrap">
+                  Hi! 👋
+                  <div
+                    className="absolute left-1/2 -translate-x-1/2 -bottom-2 w-0 h-0"
+                    style={{
+                      borderLeft: "6px solid transparent",
+                      borderRight: "6px solid transparent",
+                      borderTop: "8px solid white",
+                    }}
+                  />
+                </div>
+              </motion.div>
+
+              {/* Avatar with jump */}
+              <motion.div
+                animate={{ y: [0, -30, 0] }}
+                transition={{ duration: 0.6, delay: 0.3, ease: "easeInOut" }}
+              >
+                <div
+                  className="relative flex items-end justify-center"
+                  style={{
+                    width: "clamp(120px, 18vw, 220px)",
+                    height: "clamp(180px, 28vw, 340px)",
+                  }}
+                >
+                  <img
+                    src={avatar}
+                    alt="Harshita Nagpal"
+                    className="w-full h-full object-contain drop-shadow-2xl rounded-full"
+                    style={{
+                      filter: "drop-shadow(0 10px 40px rgba(0,0,0,0.3))",
+                    }}
+                  />
+                </div>
+              </motion.div>
             </div>
           </motion.div>
 

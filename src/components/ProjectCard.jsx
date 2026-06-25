@@ -61,46 +61,45 @@ const ProjectCard = ({ item, index }) => {
         </div>
 
         {/* Content overlay — always visible */}
-        <div className="absolute inset-0 z-10 flex flex-col justify-end p-5"
+        <div className="absolute inset-0 z-10 flex flex-col justify-between h-full p-5"
           style={{
             background: "linear-gradient(180deg, transparent 20%, rgba(0,0,0,0.6) 70%, rgba(0,0,0,0.85) 100%)",
           }}
         >
-          {/* Title */}
-          <h3 className="text-white font-heading font-bold text-lg md:text-xl mb-1">
-            {item.title}
-          </h3>
+          <div /> {/* Top spacer */}
+          <div>
+            {/* Title */}
+            <h3 className="text-white font-bold text-base leading-tight mb-1">
+              {item.title}
+            </h3>
 
-          {/* Description */}
-          <p className="text-white/60 text-xs md:text-sm leading-relaxed mb-3 line-clamp-2">
-            {item.description}
-          </p>
+            {/* Description */}
+            <p className="text-white/75 text-xs leading-relaxed line-clamp-2 mb-3">
+              {item.description}
+            </p>
 
-          {/* Tech stack tags */}
-          <div className="flex flex-wrap gap-1.5 mb-3">
-            {item.tech?.map((t) => (
-              <span
-                key={t}
-                className="px-2 py-0.5 text-[10px] md:text-xs text-white/80 rounded-full tracking-wide"
-                style={{
-                  background: "rgba(255,255,255,0.12)",
-                  border: "1px solid rgba(255,255,255,0.1)",
-                }}
-              >
-                {t}
-              </span>
-            ))}
-          </div>
-
-          {/* Link indicator */}
-          {item.link && (
-            <div className="flex items-center gap-1.5 text-white/40 text-[10px] tracking-wide">
-              <svg className="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M7 17L17 7M17 7H7M17 7V17" />
-              </svg>
-              <span>View on GitHub</span>
+            {/* Tech stack tags */}
+            <div className="flex flex-wrap gap-1.5 mb-3">
+              {item.tech?.map((t) => (
+                <span
+                  key={t}
+                  className="text-xs px-2 py-0.5 rounded-full bg-white/15 text-white/90 border border-white/10"
+                >
+                  {t}
+                </span>
+              ))}
             </div>
-          )}
+
+            {/* Link indicator */}
+            {item.link && (
+              <div className="text-xs text-white/60 hover:text-white flex items-center gap-1 mt-auto">
+                <svg className="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M7 17L17 7M17 7H7M17 7V17" />
+                </svg>
+                <span>View on GitHub</span>
+              </div>
+            )}
+          </div>
         </div>
 
         {/* Shimmer overlay */}
